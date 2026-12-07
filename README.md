@@ -1,8 +1,17 @@
 # Stripe Webhook Examples for Every Stack
 
-Working Stripe webhook handlers for Next.js, Node.js Express, Laravel, Django, FastAPI and Supabase Edge Functions, plus a PayPal webhook with signature verification. Each one verifies the signature on the raw body and notes how to make it idempotent.
+Most Stripe webhook bugs come from one of two things: the signature is checked on a parsed body, or the endpoint uses the wrong `whsec_` secret.
 
-Maintained by [Hanzalah Seikhai](https://hanzalah-seikhai.vercel.app/), freelance Stripe and payment integration developer. [Hire me on Upwork](https://www.upwork.com/freelancers/~01b3e216db1f39f00b).
+Copy the handler for your stack from the table below into your app. Verify the signature on the raw request body with your endpoint signing secret. The Next.js, Express, Laravel, Django, FastAPI and Supabase examples do this with Stripe's library. The PayPal example calls PayPal's verify-webhook-signature API, because PayPal has no local secret check. Each Stripe handler also notes how to skip an event you already processed.
+
+## Test locally
+
+```bash
+stripe listen --forward-to localhost:3000/api/stripe/webhook
+stripe trigger checkout.session.completed
+```
+
+Point `stripe listen` at the path your handler uses.
 
 ## Examples
 
@@ -26,13 +35,6 @@ WooCommerce uses the official Stripe plugin, so there is no handler to copy. See
 4. **No idempotency.** Stripe retries for up to 3 days. Store `event.id` and skip repeats, or orders get marked twice.
 5. **Slow handler.** Return 2xx fast and move heavy work to a queue, or Stripe times out and retries.
 
-## Test locally
-
-```bash
-stripe listen --forward-to localhost:3000/api/stripe/webhook
-stripe trigger checkout.session.completed
-```
-
 ## More
 
 * [Stripe decline codes explained, with fixes](https://hanzalah-seikhai.vercel.app/stripe-errors/)
@@ -43,3 +45,5 @@ stripe trigger checkout.session.completed
 ## License
 
 MIT. Use the code freely.
+
+Maintained by [Hanzalah Seikhai](https://hanzalah-seikhai.vercel.app/), freelance Stripe and payment integration developer. [Hire me on Upwork](https://www.upwork.com/freelancers/~01b3e216db1f39f00b).
