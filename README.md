@@ -41,6 +41,7 @@ WooCommerce uses the official Stripe plugin, so there is no handler to copy. See
 * [Customer paid but order still pending](https://hanzalah-seikhai.vercel.app/blog/stripe-customer-paid-order-still-pending/)
 * [Stopping duplicate charges with idempotency keys](https://hanzalah-seikhai.vercel.app/blog/stripe-duplicate-charges-idempotency/)
 * [Hire a Stripe developer](https://hanzalah-seikhai.vercel.app/stripe-developer/)
+* [Free Stripe webhook signature checker](https://hanzalah-seikhai.vercel.app/tools/stripe-webhook-signature-checker/)
 
 ## License
 
