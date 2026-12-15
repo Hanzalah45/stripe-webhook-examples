@@ -47,4 +47,4 @@ WooCommerce uses the official Stripe plugin, so there is no handler to copy. See
 
 MIT. Use the code freely.
 
-Maintained by [Hanzalah Seikhai](https://hanzalah-seikhai.vercel.app/), freelance Stripe and payment integration developer. [Hire me on Upwork](https://www.upwork.com/freelancers/~01b3e216db1f39f00b).
+Maintained by [Hanzalah Seikhai](https://hanzalah-seikhai.vercel.app/), 2x Stripe certified freelance Stripe developer for webhooks, subscriptions, Connect and other payment gateway integrations. [Hire me on Upwork](https://www.upwork.com/freelancers/~01b3e216db1f39f00b).
